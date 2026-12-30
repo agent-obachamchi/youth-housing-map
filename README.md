@@ -1,5 +1,7 @@
 # 서울 청년안심주택 지도
 
+지도 보기: https://agent-obachamchi.github.io/youth-housing-map/
+
 서울시 청년안심주택 전체 단지를 OpenStreetMap 지도에 표시하고, 일반공급 공고가 있는 단지는 금액·일정·평면도·공고 링크를 보여 주는 정적 웹페이지입니다.
 
 | 파일 | 내용 | 언제 고치나 |
