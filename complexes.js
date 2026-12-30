@@ -1,6 +1,7 @@
 /*
  * 청년안심주택 전체 단지의 고정 위치입니다. 공고가 바뀌어도 이 파일은 고치지 않습니다.
  * 새 단지는 python3 tools/add_new_complexes.py 가 맨 아래에 추가합니다(기존 줄은 그대로 둠).
+ * id 가 elyes- 로 시작하면 청년안심주택 누리집에는 없는 롯데건설 엘리스 운영 단지로, 직접 추가합니다.
  * source: soco = 청년안심주택 누리집 좌표, osm = OpenStreetMap 주소 검색, notice = 공고문 위치도에서 읽은 좌표
  */
 const COMPLEXES = [
@@ -106,5 +107,9 @@ const COMPLEXES = [
 {"id": "20000354", "name": "등촌역 센터스퀘어 등촌", "address": "서울 강서구 공항대로543", "lat": 37.5507389, "lng": 126.8664122, "source": "soco", "subway": "9호선 등촌역 2번출구 105m", "households": "500", "homepage": "https://www.smartlynn.co.kr/villageInfo/4619"},
 {"id": "20000611", "name": "공덕역 e·seo(이서)", "address": "서울 마포구 염리동 172-10", "lat": 37.5432718, "lng": 126.9472346, "source": "soco", "subway": "5,6호선, 경의중앙선, 공항철도 공덕역 1번출구 375m, 도보5분", "households": "299", "homepage": "https://eseo314.com"},
 {"id": "20000620", "name": "교대역 도무스서초", "address": "서울 서초구 서초동 1673-3", "lat": 37.49372, "lng": 127.01504, "source": "notice", "subway": "2,3호선 교대역 5번 출구 80m, 도보 1분", "households": "76", "homepage": "https://domussc.com"},
-{"id": "20000618", "name": "총신대입구(이수)역 브릭스 방배", "address": "서울 서초구 방배동 1955", "lat": 37.48972, "lng": 126.98299, "source": "notice", "subway": "4,7호선 총신대입구(이수)역 1번출구 150m, 도보 2분", "households": "144", "homepage": "https://bangbae1955.co.kr"}
+{"id": "20000618", "name": "총신대입구(이수)역 브릭스 방배", "address": "서울 서초구 방배동 1955", "lat": 37.48972, "lng": 126.98299, "source": "notice", "subway": "4,7호선 총신대입구(이수)역 1번출구 150m, 도보 2분", "households": "144", "homepage": "https://bangbae1955.co.kr"},
+{"id": "elyes-munrae", "name": "문래 롯데캐슬", "address": "서울 영등포구 선유로9길 30", "lat": 37.5181079, "lng": 126.885472, "source": "osm", "subway": "", "households": "737", "homepage": "https://www.elyes.co.kr"},
+{"id": "elyes-doksan", "name": "독산역 롯데캐슬", "address": "서울 금천구 독산동", "lat": 37.4636819, "lng": 126.8917885, "source": "osm", "subway": "", "households": "919", "homepage": "https://www.elyes.co.kr"},
+{"id": "elyes-hangang", "name": "어바니엘 한강", "address": "서울 동작구 노량진로 190", "lat": 37.512957, "lng": 126.946862, "source": "osm", "subway": "", "households": "207", "homepage": "https://www.elyes.co.kr"},
+{"id": "elyes-yeomchang", "name": "어바니엘 염창역", "address": "서울 양천구 공항대로 630", "lat": 37.5464627, "lng": 126.8748086, "source": "osm", "subway": "", "households": "184", "homepage": "https://www.elyes.co.kr"}
 ];

@@ -17,6 +17,8 @@ python3 tools/list_new_notices.py    # notices.js 에 없는 공고 목록 보�
 
 그다음 새 일반공급 공고를 `notices.js`에 넣습니다. 방법은 파일 맨 위에 있습니다. 접수 상태(접수 전·접수 중·마감)는 자동으로 바뀝니다.
 
+롯데건설 엘리스 홈페이지는 자동 접속을 막고 있어 스크립트로 읽지 않습니다. 엘리스 공고는 사람이 확인한 내용을 `notices.js`에 넣습니다.
+
 ## 보기와 배포
 
 빌드 과정이 없어 `index.html`을 열면 바로 보입니다. GitHub Pages는 Settings → Pages → "Deploy from a branch"에서 브랜치와 `/ (root)`를 고르면 됩니다.

@@ -7,10 +7,13 @@ const latest = {};
 for (const n of NOTICES) {
   if (!latest[n.complex] || n.noticeDate > latest[n.complex].noticeDate) latest[n.complex] = n;
 }
-const HOMES = COMPLEXES.map((c) => ({ ...c, notice: latest[c.id], gu: c.address.split(" ")[1] }));
+const HOMES = COMPLEXES.map((c) => ({ ...c, notice: latest[c.id], gu: c.address.split(" ")[1],
+  soco: !c.id.startsWith("elyes-"), // 청년안심주택 누리집에 있는 단지
+  elyes: c.homepage.includes("elyes.co.kr"), // 롯데건설 엘리스가 운영하는 단지
+}));
 
-function status({ notice: n }) {
-  if (!n) return { key: "none", label: "공고 없음", order: 3 };
+function status({ notice: n, elyes }) {
+  if (!n) return { key: "none", label: elyes ? "홈페이지 확인" : "공고 없음", order: 3 };
   const now = Date.now();
   if (now < time(n.apply.start)) return { key: "soon", label: "접수 전", order: 1 };
   if (now < time(n.apply.end)) return { key: "open", label: "접수 중", order: 0 };
@@ -85,20 +88,20 @@ function item(h) {
 
 function renderResults() {
   const words = query.trim().toLowerCase().split(/\s+/);
-  const hit = HOMES.filter((h) => words.every((w) => `${h.name} ${h.address} ${h.subway}`.toLowerCase().includes(w)));
+  const hit = HOMES.filter((h) => words.every((w) => `${h.name} ${h.address} ${h.subway} ${h.elyes ? "롯데건설 엘리스 elyes" : ""}`.toLowerCase().includes(w)));
   const noticed = hit.filter((h) => h.notice)
     .sort((a, b) => status(a).order - status(b).order || time(a.notice.apply.end) - time(b.notice.apply.end));
   const rest = hit.filter((h) => !h.notice).sort((a, b) => a.gu.localeCompare(b.gu, "ko") || a.name.localeCompare(b.name, "ko"));
   $("#results").innerHTML =
     (noticed.length ? `<h2>일반공급 공고 ${noticed.length}곳</h2><ul class="list">${noticed.map(item).join("")}</ul>` : "") +
-    (rest.length ? `<h2>공고 없는 단지 ${rest.length}곳</h2><ul class="list">${rest.map(item).join("")}</ul>` : "") +
+    (rest.length ? `<h2>다른 단지 ${rest.length}곳</h2><ul class="list">${rest.map(item).join("")}</ul>` : "") +
     (hit.length ? "" : "<p>맞는 단지가 없습니다. 구, 역, 단지 이름으로 찾아 보세요.</p>");
 }
 
 function renderList() {
   panel.innerHTML = `
     <h1>서울 청년안심주택 지도</h1>
-    <p class="sub">전체 ${HOMES.length}곳입니다. 큰 핀은 일반공급 공고가 있는 단지이고, 누르면 금액, 일정, 평면도가 나옵니다.</p>
+    <p class="sub">청년안심주택 ${HOMES.filter((h) => h.soco).length}곳과 롯데건설 엘리스 단지 ${HOMES.filter((h) => !h.soco).length}곳입니다. 큰 핀은 일반공급 공고가 있는 단지이고, 누르면 금액, 일정, 평면도가 나옵니다.</p>
     <input type="search" id="q" placeholder="구, 역, 단지 이름" aria-label="단지 찾기" value="${esc(query)}">
     <div id="results"></div>
     <h2>공통 자격</h2>
@@ -117,10 +120,11 @@ function renderDetail(h) {
   panel.innerHTML = `
     <button type="button" class="back">← 전체 단지</button>
     <div class="row"><h1>${esc(h.name)}</h1><span class="status ${s.key}">${s.label}</span></div>
-    <p class="sub">${esc(h.address)}<br>${esc(h.subway)}${h.households ? `<br>전체 ${esc(h.households)}세대` : ""}</p>
+    <p class="sub">${esc(h.address)}${h.subway ? `<br>${esc(h.subway)}` : ""}${h.households ? `<br>전체 ${esc(h.households)}세대` : ""}</p>
     ${h.source === "notice" ? '<p class="sub">핀은 공고문 위치도를 보고 찍어 수십 m 차이가 날 수 있습니다.</p>' : ""}
     ${n ? `<dl><dt>공고</dt><dd>${esc(n.noticeDate)}</dd><dt>모집</dt><dd>${esc(n.supply)}</dd><dt>청약</dt><dd>${esc(n.apply.text)}</dd><dt>발표</dt><dd>${esc(n.result.text)}</dd></dl>` : ""}
-    <div class="links">${n ? link(n.notice, "공고 보기") + link(n.pdf, "공고문 PDF") : ""}${link(homepage, "홈페이지")}${link(info, "단지 정보")}</div>
+    <div class="links">${n ? link(n.notice, "공고 보기") + link(n.pdf, "공고문 PDF") : ""}${link(homepage, h.elyes ? "엘리스 홈페이지" : "홈페이지")}${h.soco ? link(info, "단지 정보") : ""}</div>
+    ${h.elyes ? '<p class="empty">롯데건설 엘리스 운영 단지입니다. 공실·추가모집 공고는 엘리스 홈페이지에만 올라올 수 있으니 거기서 확인하세요.</p>' : ""}
     ${n ? `<h2>금액 (만원)</h2>
     <table><thead><tr><th>타입</th><th>면적</th><th>보증금 / 월세</th></tr></thead><tbody>
       ${n.units.map((u) => `<tr><td>${esc(u.type)}</td><td>${esc(u.size)}</td><td>${u.rent.map(esc).join("<br>")}</td></tr>`).join("")}
@@ -130,7 +134,7 @@ function renderDetail(h) {
     ${plans.map((p) => `<figure><figcaption>${esc(p.type)}</figcaption>
       <button type="button" data-plan="floorplans/${esc(p.file)}"><img src="floorplans/${esc(p.file)}" alt="${esc(h.name)} ${esc(p.type)} 평면도"></button></figure>`).join("")
       || "<p>평면도 사진이 없습니다. 홈페이지나 단지 정보에서 확인하세요.</p>"}`
-    : '<p class="empty">이 지도에 등록된 일반공급 공고가 없습니다.</p>'}`;
+    : h.elyes ? "" : '<p class="empty">이 지도에 등록된 일반공급 공고가 없습니다.</p>'}`;
 }
 
 // 선택한 단지는 주소의 #id 로 기억해서 뒤로 가기와 링크 공유가 됩니다.
