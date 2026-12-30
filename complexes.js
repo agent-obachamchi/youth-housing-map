@@ -2,7 +2,8 @@
  * 청년안심주택 전체 단지의 고정 위치입니다. 공고가 바뀌어도 이 파일은 고치지 않습니다.
  * 새 단지는 python3 tools/add_new_complexes.py 가 맨 아래에 추가합니다(기존 줄은 그대로 둠).
  * id 가 elyes- 로 시작하면 청년안심주택 누리집에는 없는 롯데건설 엘리스 운영 단지로, 직접 추가합니다.
- * source: soco = 청년안심주택 누리집 좌표, osm = OpenStreetMap 주소 검색, notice = 공고문 위치도에서 읽은 좌표
+ * source: soco = 청년안심주택 누리집 좌표, osm = OpenStreetMap 주소 검색, notice = 공고문 위치도에서 읽은 좌표,
+ *         estimate = 도로명 번호로 길 위에서 어림한 좌표
  */
 const COMPLEXES = [
 {"id": "20000531", "name": "노량진역 더써밋타워", "address": "서울 동작구 노량진동 54-1", "lat": 37.5131814, "lng": 126.9407288, "source": "soco", "subway": "1호선, 9호선 노량진역 4번출구 40m", "households": "299", "homepage": "https://thesummittower.co.kr/"},
@@ -111,5 +112,7 @@ const COMPLEXES = [
 {"id": "elyes-munrae", "name": "문래 롯데캐슬", "address": "서울 영등포구 선유로9길 30", "lat": 37.5181079, "lng": 126.885472, "source": "osm", "subway": "", "households": "737", "homepage": "https://www.elyes.co.kr"},
 {"id": "elyes-doksan", "name": "독산역 롯데캐슬", "address": "서울 금천구 독산동", "lat": 37.4636819, "lng": 126.8917885, "source": "osm", "subway": "", "households": "919", "homepage": "https://www.elyes.co.kr"},
 {"id": "elyes-hangang", "name": "어바니엘 한강", "address": "서울 동작구 노량진로 190", "lat": 37.512957, "lng": 126.946862, "source": "osm", "subway": "", "households": "207", "homepage": "https://www.elyes.co.kr"},
-{"id": "elyes-yeomchang", "name": "어바니엘 염창역", "address": "서울 양천구 공항대로 630", "lat": 37.5464627, "lng": 126.8748086, "source": "osm", "subway": "", "households": "184", "homepage": "https://www.elyes.co.kr"}
+{"id": "elyes-yeomchang", "name": "어바니엘 염창역", "address": "서울 양천구 공항대로 630", "lat": 37.5464627, "lng": 126.8748086, "source": "osm", "subway": "", "households": "184", "homepage": "https://www.elyes.co.kr"},
+{"id": "elyes-gasan", "name": "어바니엘 가산", "address": "서울 금천구 가산디지털1로 222", "lat": 37.4850503, "lng": 126.8800606, "source": "osm", "subway": "1,7호선 가산디지털단지역 도보 5분", "households": "403", "homepage": "https://www.elyes.co.kr"},
+{"id": "elyes-cheonho", "name": "어바니엘 천호", "address": "서울 강동구 천호대로161길 21", "lat": 37.5388, "lng": 127.1294, "source": "estimate", "subway": "5,8호선 천호역 도보 6분", "households": "208", "homepage": "https://www.elyes.co.kr"}
 ];
