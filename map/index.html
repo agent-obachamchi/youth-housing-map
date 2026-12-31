@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>보라매~이수 전세 지도</title>
-<meta name="claude:search" content="7호선 보라매역부터 이수역까지 아파트 54단지와 7개 역을 도로 지도 위에 핀으로 보여 주는 페이지. 핀을 누르면 세대수, 준공연도, 전용 59㎡ 이하 최근 신규·갱신 전세 실거래가와 계약일이 나온다. 가격대별로 핀 색이 다르고 가격대만 골라 볼 수 있다.">
+<meta name="claude:search" content="7호선 보라매역부터 이수역까지 아파트 54단지와 7개 역을 도로 지도 위에 핀으로 보여 주는 페이지. 핀을 누르면 세대수, 준공연도, 전용 59㎡ 이하 최근 신규·갱신 전세 실거래가와 계약일이 나온다. 가격대별로 핀 색이 다르고 가격대만 골라 볼 수 있다. 단지마다 네이버부동산 매물 검색으로 가는 버튼이 있다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -55,6 +55,7 @@ main{flex:1;position:relative}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
 dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
 #card a{display:inline-flex;align-items:center;min-height:44px;color:#0b57d0}
+#card .go{display:flex;justify-content:center;min-height:48px;margin-bottom:12px;border-radius:10px;background:#1c2126;color:#fff;font-weight:700;text-decoration:none}
 @media(min-width:800px){
  header{display:flex;align-items:center;gap:24px;padding:10px 20px}
  header p{margin:0}
@@ -210,6 +211,9 @@ $('bands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(open)open.marker.getElement().classList.add('on');
 });
 const deal=(title,v,date,none)=>`<div><h3>${title}</h3>${v?`<strong>${esc(v)}억</strong><span>${esc(date)} 계약</span>`:`<strong class="none">${esc(none)}</strong>`}</div>`;
+// 매물 사이트에서 쓰는 이름이 시트와 다른 단지
+const ALIAS={'경남아너스빌2차':'대아2차','경남아너스빌1차':'경남아너스빌','경남아너스빌대아3차':'대아3차','진흥아리엘':'진흥'};
+const find=p=>p.dong+' '+(ALIAS[p.name]||p.name.replace(/\(.*\)/,''));
 function show(p){
   shut(false);open=p;p.marker.setZIndexOffset(2000);p.marker.getElement()?.classList.add('on');
   const mixed=p.basis.includes('구분 없음'),none=p.basis.startsWith('실거래')&&p.basis!=='실거래 못 찾음'?'찾은 거래 없음':p.basis;
@@ -217,8 +221,9 @@ function show(p){
   $('card').innerHTML=`<button type="button" id="close" aria-label="닫기">×</button>
   <h2>${esc(p.name)}</h2><p class="lead">${esc(p.dong)} · ${esc(p.units)}세대 · ${esc(p.year)}년 준공</p>
   <div class="deals${mixed?' one':''}">${mixed?deal('최근 전세 (신규·갱신 구분 없음)',p.new,p.newDate,none):deal('최근 신규 전세',p.new,p.newDate,none)+deal('최근 갱신 전세',p.ren,p.renDate,none)}</div>
+  <a class="go" href="https://m.land.naver.com/search/result/${encodeURIComponent(find(p))}" target="_blank" rel="noopener">네이버부동산에서 매물 보기</a>
   <dl>${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row('메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
-  ${/^https:\/\//.test(p.src)?`<a href="${esc(p.src)}" target="_blank" rel="noopener">출처 보기</a>`:''}`;
+  <a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(find(p)+' 아파트 전세 매물')}" target="_blank" rel="noopener" style="margin-right:20px">네이버 검색</a>${/^https:\/\//.test(p.src)?`<a href="${esc(p.src)}" target="_blank" rel="noopener">출처 보기</a>`:''}`;
   $('card').hidden=false;$('card').scrollTop=0;$('card').focus({preventScroll:true});
   // 핀이 상세 카드나 확대 버튼에 가리지 않게 옮긴다
   const s=map.getSize(),wide=innerWidth>=800,h=$('card').offsetHeight;
