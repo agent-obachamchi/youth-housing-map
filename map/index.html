@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>보라매~이수 전세 지도</title>
-<meta name="claude:search" content="7호선 보라매역부터 이수역까지 아파트 54단지와 7개 역을 도로 지도 위에 핀으로 보여 주는 페이지. 핀을 누르면 세대수, 준공연도, 전용 59㎡ 이하 최근 신규·갱신 전세 실거래가와 계약일이 나온다. 가격대별로 핀 색이 다르고 가격대만 골라 볼 수 있다. 단지마다 네이버부동산 매물 검색으로 가는 버튼이 있다.">
+<meta name="claude:search" content="7호선 보라매역부터 이수역까지 아파트 54단지와 7개 역을 도로 지도 위에 핀으로 보여 주는 페이지. 핀을 누르면 세대수, 준공연도, 전용 59㎡ 이하 최근 신규·갱신 전세 실거래가와 계약일이 나온다. 가격대별로 핀 색이 다르고 가격대만 골라 볼 수 있다. 단지마다 네이버부동산 매물 검색으로 가는 버튼이 있고, 직접 확인한 전세·월세 매물 유무와 메모를 기록해 매물 있는 곳만 골라 볼 수 있다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -40,6 +40,21 @@ main{flex:1;position:relative}
 .stn i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #5d6600}
 .tiny .stn span{left:var(--x);top:var(--y);font-size:12px;padding:0 5px;border-width:1px}
 .stn span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#5d6600;color:#fff;border:2px solid #fff;border-radius:7px;padding:2px 7px;font-size:13px;line-height:1.3;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px #0006}
+/* 매물 기록 표시 */
+.pin u{position:absolute;left:23px;top:-9px;padding:2px 5px;border:1.5px solid #fff;border-radius:9px;background:#14171a;color:#fff;font-size:11px;line-height:1.2;font-weight:700;text-decoration:none;white-space:nowrap}
+.far .pin u{left:20px;top:14px;width:11px;height:11px;padding:0;font-size:0}
+.pin.gone b{opacity:.45}.far .pin.gone u{display:none}
+#log{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin-bottom:12px}
+#log h3{margin:0;font-size:15px}
+#log p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+#log .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#log button{min-height:44px;padding:4px;border:1px solid #8b939b;border-radius:8px;background:#fff;font-size:15px}
+#log button[aria-pressed=true]{background:#1c2126;border-color:#1c2126;color:#fff;font-weight:700}
+#log button:disabled,#log input:disabled{opacity:.45;cursor:default}
+#log label{display:block;margin-top:10px;font-size:14px;color:var(--sub)}
+#log input{width:100%;min-height:44px;margin-top:2px;padding:6px 10px;border:1px solid #8b939b;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+#log #again{width:100%;margin-top:8px}
+#log [hidden]{display:none}
 /* 상세 */
 #card{position:absolute;z-index:1000;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px #0004;padding:14px 16px 18px}
 #card[hidden]{display:none}#card:focus{outline:0}
@@ -59,7 +74,7 @@ dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
 @media(min-width:800px){
  header{display:flex;align-items:center;gap:24px;padding:10px 20px}
  header p{margin:0}
- #bands{flex:1;grid-template-columns:repeat(7,minmax(0,1fr));max-width:860px;margin-left:auto}
+ #bands{flex:1;grid-template-columns:repeat(8,minmax(0,1fr));max-width:920px;margin-left:auto}
  #card{left:16px;right:auto;bottom:16px;top:auto;width:380px;max-height:calc(100% - 32px);border-radius:14px;box-shadow:0 2px 16px #0005}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -195,21 +210,100 @@ const size=()=>{const z=map.getZoom(),c=$('map').classList;c.toggle('far',z<15);
 map.on('zoomend',size);
 
 /* ---------- 핀, 필터, 상세 ---------- */
-let places=[],band=-1,open=null;
+let places=[],band=-1,open=null,only=false;
 // 멀리서 볼 때 역 이름이 핀을 덜 가리도록 비켜 놓는 거리
 const OFF={'보라매':[-12,-18],'신대방삼거리':[28,40],'장승배기':[-14,-54],'상도':[24,-20],'숭실대입구':[2,20],'남성':[30,12],'이수':[4,-18]};
 function drawBands(){
   const n=BANDS.map((_,i)=>places.filter(p=>p.band===i).length);
   $('bands').innerHTML=[{label:'전체',i:-1,n:places.length},...BANDS.map((b,i)=>({...b,i,n:n[i]}))]
-    .map(b=>`<button type="button" id="band${b.i+1}" data-i="${b.i}" aria-pressed="${b.i===band}">${b.c?`<i style="background:${b.c}"></i>`:''}${b.label}<small>${b.n}곳</small></button>`).join('');
+    .map(b=>`<button type="button" id="band${b.i+1}" data-i="${b.i}" aria-pressed="${b.i===band}">${b.c?`<i style="background:${b.c}"></i>`:''}${b.label}<small>${b.n}곳</small></button>`).join('')
+    +`<button type="button" id="only" aria-pressed="${only}">매물 있음<small id="onlyN"></small></button>`;
+  countHas();
 }
 $('bands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const i=+b.dataset.i;band=i===band?-1:i;
-  for(const x of $('bands').children)x.setAttribute('aria-pressed',+x.dataset.i===band);
-  for(const p of places)band<0||p.band===band?p.marker.addTo(map):p.marker.remove();
+  if(b.id==='only')only=!only;else{const i=+b.dataset.i;band=i===band?-1:i;if(i<0)only=false;}
+  for(const x of $('bands').children)x.setAttribute('aria-pressed',x.id==='only'?only:+x.dataset.i===band&&!(band<0&&only));
+  filter();
   if(open&&!map.hasLayer(open.marker))shut();
   else if(open)open.marker.getElement().classList.add('on');
 });
+// 가격대와 '매물 있음'을 함께 적용한다
+function filter(keep){
+  let n=0;
+  for(const p of places){const ok=(band<0||p.band===band)&&(!only||has(p));n+=ok;
+    if(ok||p===keep)p.marker.addTo(map);else p.marker.remove();}
+  if(places.length&&base){$('msg').hidden=n>0;if(!n)$('msg').textContent=only?'매물 있음으로 기록한 곳이 없어요':'해당하는 단지가 없어요';}
+}
+
+/* ---------- 매물 기록: 모든 기기에서 같이 보이게 db에 단지별 문서로 저장 ---------- */
+let store=null,state='wait'; // wait | ok | off
+const recs={},saving={},timers={};
+const EMPTY={jeonse:false,wolse:false,none:false,checked:'',note:''};
+const keyOf=p=>{let h=2166136261;for(const c of p.dong+'|'+p.name)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return'c'+h.toString(36);};
+const rec=p=>recs[p.key]||EMPTY;
+const has=p=>rec(p).jeonse||rec(p).wolse;
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');};
+const ago=s=>{const a=s.split('-').map(Number),n=new Date(),d=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(a[0],a[1]-1,a[2]))/864e5);
+  return`${a[1]}월 ${a[2]}일 확인`+(d<=0?' (오늘)':` (${d}일 전)`);};
+const countHas=()=>{const e=$('onlyN');if(e)e.textContent=places.filter(has).length+'곳';};
+function icon(p){
+  const b=BANDS[p.band],r=rec(p),tag=[r.jeonse&&'전세',r.wolse&&'월세'].filter(Boolean).join('·')||(r.none?'없음':'');
+  return L.divIcon({className:'pin'+(r.none?' gone':''),iconSize:[34,42],iconAnchor:[17,42],
+    html:`<b style="--c:${b.c};--t:${b.t}"><span>${p.new?esc(p.new.replace(/0$/,'')):'–'}</span></b>${tag?`<u>${tag}</u>`:''}<em>${esc(p.name)}</em>`});
+}
+function refresh(p){p.marker.setIcon(icon(p));if(open===p){p.marker.getElement()?.classList.add('on');paintLog();}}
+function paintLog(note){
+  if(!open||!$('log'))return;const r=rec(open),off=state!=='ok';
+  for(const k of['jeonse','wolse','none']){$('st-'+k).setAttribute('aria-pressed',r[k]);$('st-'+k).disabled=off;}
+  const t=$('note'),marked=r.jeonse||r.wolse||r.none;t.disabled=off;
+  if(document.activeElement!==t&&!timers[open.key])t.value=r.note;
+  $('again').hidden=!marked||r.checked===today();$('again').disabled=off;
+  $('logMsg').textContent=note||(state==='wait'?'기록을 불러오는 중':off?'지금은 기록을 쓸 수 없어요. claude.ai에 로그인해 다시 열어 주세요':marked&&r.checked?ago(r.checked):'아직 기록하지 않았어요');
+}
+function save(p,change){
+  if(state!=='ok')return;
+  recs[p.key]={...rec(p),...change};refresh(p);countHas();
+  if(only)filter(open);
+  if(saving[p.key]){saving[p.key].again=true;return;}
+  push(p);
+}
+async function push(p){ // 단지마다 한 번에 하나씩, 마지막 상태만 저장
+  const job=saving[p.key]={again:false};let failed=false;
+  do{
+    job.again=false;const r=rec(p),doc=store.doc('listings/'+p.key);
+    const write=()=>r.jeonse||r.wolse||r.none||r.note?doc.set({name:p.name,dong:p.dong,...r}):doc.delete();
+    try{await write();failed=false;}
+    catch(e){failed=true;if(e?.code==='unavailable'){await new Promise(f=>setTimeout(f,600+Math.random()*600));try{await write();failed=false;}catch{}}}
+  }while(job.again);
+  delete saving[p.key];
+  if(failed){if(server)take(server);if(open===p)paintLog('저장하지 못했어요. 다시 눌러 주세요');}
+  else if(server)take(server);
+}
+let server=null;
+function take(snap){ // 저장 중인 단지는 건드리지 않는다
+  server=snap;const got={};snap.docs.forEach(d=>got[d.id]=d.data());
+  for(const p of places){if(saving[p.key])continue;
+    const d=got[p.key],n=d?{jeonse:d.jeonse===true,wolse:d.wolse===true,none:d.none===true,checked:/^\d{4}-\d\d-\d\d$/.test(d.checked)?d.checked:'',note:typeof d.note==='string'?d.note:''}:EMPTY;
+    if(JSON.stringify(n)!==JSON.stringify(rec(p))){recs[p.key]=n;refresh(p);}}
+  countHas();if(only)filter(open);
+}
+async function connect(){
+  const off=()=>{state='off';paintLog();};
+  const late=setTimeout(()=>{if(state==='wait')paintLog('기록을 아직 불러오지 못했어요. 연결을 확인해 주세요');},10000);
+  store=window.claude?.use?await claude.use('db').catch(()=>null):null;
+  if(!store){clearTimeout(late);return off();}
+  store.collection('listings').onSnapshot(s=>{take(s);
+    if(!s.metadata.fromCache&&state!=='ok'){clearTimeout(late);state='ok';paintLog();}},()=>{clearTimeout(late);off();});
+}
+$('card').addEventListener('click',e=>{
+  const b=e.target.closest('#log button');if(!b||!open)return;const r=rec(open);
+  if(b.id==='again')return save(open,{checked:today()});
+  const k=b.id.slice(3),n=k==='none'?{jeonse:false,wolse:false,none:!r.none}:{jeonse:r.jeonse,wolse:r.wolse,none:false,[k]:!r[k]};
+  save(open,{...n,checked:n.jeonse||n.wolse||n.none?today():''});
+});
+const flush=(p,v)=>{clearTimeout(timers[p.key]);delete timers[p.key];if(v.trim()!==rec(p).note)save(p,{note:v.trim()});};
+$('card').addEventListener('input',e=>{if(e.target.id!=='note'||!open)return;const p=open,v=e.target.value;
+  clearTimeout(timers[p.key]);timers[p.key]=setTimeout(()=>flush(p,v),900);});
 const deal=(title,v,date,none)=>`<div><h3>${title}</h3>${v?`<strong>${esc(v)}억</strong><span>${esc(date)} 계약</span>`:`<strong class="none">${esc(none)}</strong>`}</div>`;
 // 매물 사이트에서 쓰는 이름이 시트와 다른 단지
 const ALIAS={'경남아너스빌2차':'대아2차','경남아너스빌1차':'경남아너스빌','경남아너스빌대아3차':'대아3차','진흥아리엘':'진흥'};
@@ -222,15 +316,20 @@ function show(p){
   <h2>${esc(p.name)}</h2><p class="lead">${esc(p.dong)} · ${esc(p.units)}세대 · ${esc(p.year)}년 준공</p>
   <div class="deals${mixed?' one':''}">${mixed?deal('최근 전세 (신규·갱신 구분 없음)',p.new,p.newDate,none):deal('최근 신규 전세',p.new,p.newDate,none)+deal('최근 갱신 전세',p.ren,p.renDate,none)}</div>
   <a class="go" href="https://m.land.naver.com/search/result/${encodeURIComponent(find(p))}" target="_blank" rel="noopener">네이버부동산에서 매물 보기</a>
+  <section id="log" aria-label="매물 기록"><h3>내 매물 기록</h3><p id="logMsg" role="status"></p>
+    <div class="st"><button type="button" id="st-jeonse">전세 있음</button><button type="button" id="st-wolse">월세 있음</button><button type="button" id="st-none">없음</button></div>
+    <button type="button" id="again" hidden>오늘 다시 확인함</button>
+    <label>메모<input id="note" maxlength="200" autocomplete="off" placeholder="예: 전세 5.2억, 7층"></label></section>
   <dl>${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row('메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
   <a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(find(p)+' 아파트 전세 매물')}" target="_blank" rel="noopener" style="margin-right:20px">네이버 검색</a>${/^https:\/\//.test(p.src)?`<a href="${esc(p.src)}" target="_blank" rel="noopener">출처 보기</a>`:''}`;
-  $('card').hidden=false;$('card').scrollTop=0;$('card').focus({preventScroll:true});
+  paintLog();$('card').hidden=false;$('card').scrollTop=0;$('card').focus({preventScroll:true});
   // 핀이 상세 카드나 확대 버튼에 가리지 않게 옮긴다
   const s=map.getSize(),wide=innerWidth>=800,h=$('card').offsetHeight;
   map.panInside([p.lat,p.lng],{paddingTopLeft:[wide?430:40,60],paddingBottomRight:[70,wide?50:Math.min(h+30,s.y-70)],animate:!calm});
 }
 function shut(focus=true){
-  if(!open)return;const el=open.marker.getElement();open.marker.setZIndexOffset(0);el?.classList.remove('on');open=null;$('card').hidden=true;
+  if(!open)return;if(timers[open.key])flush(open,$('note').value);
+  const el=open.marker.getElement();open.marker.setZIndexOffset(0);el?.classList.remove('on');open=null;$('card').hidden=true;
   if(focus)el?.focus({preventScroll:true});
 }
 $('card').addEventListener('click',e=>{if(e.target.id==='close')shut();});
@@ -242,19 +341,18 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
   const d=await get('data/places.json');
   places=d.places;
   for(const p of places){
-    p.band=bandOf(p);const b=BANDS[p.band];
-    p.marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,riseOnHover:true,
-      icon:L.divIcon({className:'pin',iconSize:[34,42],iconAnchor:[17,42],html:`<b style="--c:${b.c};--t:${b.t}"><span>${p.new?esc(p.new.replace(/0$/,'')):'–'}</span></b><em>${esc(p.name)}</em>`})})
+    p.band=bandOf(p);p.key=keyOf(p);
+    p.marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,riseOnHover:true,icon:icon(p)})
       .on('click',()=>show(p)).addTo(map);
   }
   for(const s of d.stations)L.marker([s.lat,s.lng],{interactive:false,keyboard:false,zIndexOffset:900,
     icon:L.divIcon({className:'stn',iconSize:[0,0],html:`<i></i><span style="--x:${(OFF[s.name]||[0,0])[0]}px;--y:${(OFF[s.name]||[0,0])[1]}px">${esc(s.name)}</span>`})}).addTo(map);
-  drawBands();
+  drawBands();connect();
   const all=L.latLngBounds([...places,...d.stations].map(p=>[p.lat,p.lng]));
   const fit=()=>{map.invalidateSize();map.options.zoomSnap=.25;map.fitBounds(all,{padding:[18,30],animate:false});map.options.zoomSnap=1;};
   fit();size();
   baseList=(await get('data/basemap.json')).map(r=>feature(...r));base=index(baseList);
-  layer.addTo(map);$('msg').hidden=true;
+  layer.addTo(map);$('msg').hidden=true;filter(open);
   houses=index((await get('data/buildings.json')).map(r=>feature('house','',[r])));
   if(map.getZoom()>=15)layer.redraw();
 })().catch(()=>{$('msg').hidden=false;$('msg').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요';});
