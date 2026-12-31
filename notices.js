@@ -18,13 +18,208 @@
  */
 
 const COMMON_NOTES = [
-  "만 19~39세 (12/24 기준)",
+  "만 19~39세 (공고일 기준)",
   "본인과 세대원 모두 무주택",
   "자동차 가액 4,542만원 이하",
   "일반공급 서류에 소득·자산 서류가 없어 심사도 없는 것으로 보입니다. 추론이니 공고문에서 확인하세요.",
 ];
 
 const NOTICES = [
+  {
+    complex: "20000600", // 퀸즈W 청량리역
+    noticeDate: "2026-12-31",
+    supply: "타입별 예비자 200명 (청년·신혼)",
+    apply: { start: "2027-01-04T00:00", end: "2027-01-05T23:00", text: "1/4~1/5 23시" },
+    result: { at: "2027-01-06T17:00", text: "1/6 17시" },
+    units: [
+      { type: "52A", size: "41.48㎡", rent: ["16,200 / 100", "18,200 / 92", "20,200 / 84"] },
+      { type: "53A", size: "41.12㎡", rent: ["16,200 / 100", "18,200 / 92", "20,200 / 84"] },
+    ],
+    notes: [
+      "보증금/월세는 셋 중 하나를 고릅니다.",
+      "보증보험이 보증금 전액을 보장합니다(2027.6.7까지, 갱신 예정). 근저당은 0원입니다.",
+    ],
+    plans: [
+      { type: "52A", file: "queensw-52a.png" },
+      { type: "53A", file: "queensw-53a.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6963&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=bf3772249a334915b39d76aa0ee5c6ed&fileSn=1",
+    homepage: "https://www.queensw.com",
+  },
+  {
+    complex: "20000525", // 루체스테이션
+    noticeDate: "2026-12-31",
+    supply: "1세대 (청년·신혼, 2002호)",
+    apply: { start: "2027-01-04T10:00", end: "2027-01-05T23:00", text: "1/4 10시~1/5 23시" },
+    result: { at: "2027-01-07T17:00", text: "1/7 17시 예정" },
+    units: [
+      { type: "53B", size: "35.6㎡", rent: ["11,000 / 47.1"] },
+    ],
+    notes: [
+      "보증보험이 보증금 전액을 보장합니다(2027.11.6까지, 갱신 예정). 근저당은 2.42억입니다.",
+      "주차 공간이 부족해 SUV는 등록이 안 될 수 있습니다.",
+    ],
+    plans: [
+      { type: "53B", file: "luce-53b.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6962&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=690e070049944aee8a023033c07b2d29&fileSn=1",
+    homepage: "https://lucestation.com",
+  },
+  {
+    complex: "20000359", // 동대문 영하우스
+    noticeDate: "2026-12-31",
+    supply: "4세대 (청년) · 특별공급 1세대 별도",
+    apply: { start: "2027-01-04T08:00", end: "2027-01-05T23:00", text: "1/4 08시~1/5 23시" },
+    result: { at: "2027-01-06T17:00", text: "1/6 17시" },
+    units: [
+      { type: "16형 701호", size: "16㎡", rent: ["3,700 / 45.5"] },
+      { type: "16형 1202호", size: "16㎡", rent: ["3,700 / 47.3"] },
+      { type: "18형 903호", size: "18㎡", rent: ["3,700 / 49.2"] },
+      { type: "20형 409호", size: "20㎡", rent: ["3,700 / 49.2"] },
+    ],
+    notes: [
+      "보증보험에 가입하지 않은 호실입니다. 보증금이 최우선변제금(5,500만원) 이하라는 이유이며, 미가입 동의서를 내야 합니다.",
+      "근저당은 건물 전체 공동담보 146.04억입니다.",
+      "호텔을 고친 건물이라 반려동물은 어렵습니다.",
+    ],
+    plans: [
+      { type: "16형", file: "youngh-16.png" },
+      { type: "18형 (903호 라인)", file: "youngh-18b.png" },
+      { type: "20형", file: "youngh-20.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6961&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9d4ea48cd80d473683902be30fbc7832&fileSn=1",
+  },
+  {
+    complex: "20000607", // 미아 헤리츠타워
+    noticeDate: "2026-12-31",
+    supply: "타입별 예비자 1,000명",
+    apply: { start: "2027-01-04T09:00", end: "2027-01-06T16:00", text: "1/4 09시~1/6 16시" },
+    result: { at: "2027-01-07T17:00", text: "1/7 17시 예정" },
+    units: [
+      { type: "36 (청년·신혼)", size: "36.93㎡", rent: ["20,400 / 81", "24,500 / 65", "28,600 / 48"] },
+      { type: "59 (신혼)", size: "59.88㎡", rent: ["29,400 / 117", "35,300 / 94", "41,200 / 70"] },
+    ],
+    notes: [
+      "보증금/월세는 셋 중 하나를 고릅니다.",
+      "보증보험이 보증금 전액을 보장합니다(2027.8.3까지, 갱신 예정). 근저당은 0원입니다.",
+    ],
+    plans: [
+      { type: "36", file: "heritz-36.png" },
+      { type: "59", file: "heritz-59.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6960&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=bfa619253a5142fc924f05d7219adee2&fileSn=1",
+    homepage: "https://Heritz-Tower.com",
+  },
+  {
+    complex: "20000363", // 서초꽃마을 주얼리
+    noticeDate: "2026-12-31",
+    supply: "4세대 · 특별공급 1세대 별도",
+    apply: { start: "2027-01-04T10:00", end: "2027-01-04T17:00", text: "1/4 10시~17시" },
+    result: { at: "2027-01-05T15:00", text: "1/5 15시" },
+    units: [
+      { type: "A (청년) 3세대", size: "16.63㎡", rent: ["6,700 / 52.2"] },
+      { type: "B (청년·신혼) 1세대", size: "30.89㎡", rent: ["8,800 / 81.2"] },
+    ],
+    notes: [
+      "보증보험이 보증금 전액을 보장합니다(2027.4.29까지, 갱신 예정). 근저당은 A 1.27억, B 2.24억입니다.",
+    ],
+    plans: [
+      { type: "A", file: "seocho-a.png" },
+      { type: "B", file: "seocho-b.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6959&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=661186390fbe47c89cf5444f8fcb256a&fileSn=1",
+    homepage: "https://seocho1502.qshop.ai",
+  },
+  {
+    complex: "20000606", // 강변 스카이타워
+    noticeDate: "2026-12-31",
+    supply: "8세대 (신혼)",
+    apply: { start: "2027-01-05T10:00", end: "2027-01-07T23:00", text: "1/5 10시~1/7 23시" },
+    result: { at: "2027-01-11T15:00", text: "1/11 15시" },
+    units: [
+      { type: "36A 6세대", size: "36.76㎡", rent: ["11,800 / 66", "14,700 / 55", "17,700 / 45"] },
+      { type: "39 2세대", size: "39.57㎡", rent: ["12,400 / 69", "15,500 / 58", "18,600 / 47"] },
+    ],
+    notes: [
+      "신혼부부(예비 포함)만 신청할 수 있습니다.",
+      "보증금/월세는 셋 중 하나를 고릅니다.",
+      "보증보험이 보증금 전액을 보장합니다(2027.7.15까지, 갱신 예정). 근저당은 호실별 3.55~3.93억입니다.",
+    ],
+    plans: [
+      { type: "36A", file: "skytower-36a.png" },
+      { type: "39", file: "skytower-39.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6958&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee795a271154132ab2e90e3ad4082b3&fileSn=1",
+    homepage: "https://www.gangbyeonskytower.co.kr",
+  },
+  {
+    complex: "20000611", // 공덕 이서
+    noticeDate: "2026-12-31",
+    supply: "6세대 (청년·신혼)",
+    apply: { start: "2027-01-04T00:00", end: "2027-01-06T23:00", text: "1/4~1/6 23시" },
+    result: { at: "2027-01-07T17:00", text: "1/7 17시" },
+    units: [
+      { type: "42", size: "42.57㎡", rent: ["14,560 / 124", "16,990 / 116", "19,410 / 107"] },
+    ],
+    notes: [
+      "보증금/월세는 셋 중 하나를 고릅니다.",
+      "보증보험이 보증금 전액을 보장합니다(2027.8.19까지, 갱신 예정). 근저당은 호실별 4.87~4.97억입니다.",
+    ],
+    plans: [
+      { type: "42", file: "eseo-42.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6957&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=1956ae975ee44321bad529bb5b996e63&fileSn=1",
+    homepage: "https://eseo314.com",
+  },
+  {
+    complex: "20000586", // 세이지움 상봉
+    noticeDate: "2026-12-31",
+    supply: "예비자 100명 (신혼)",
+    apply: { start: "2027-01-04T00:00", end: "2027-01-07T23:00", text: "1/4~1/7 23시" },
+    result: { at: "2027-01-11T17:00", text: "1/11 17시" },
+    units: [
+      { type: "62", size: "48.99㎡", rent: ["7,000 / 103", "10,500 / 90", "14,100 / 77"] },
+    ],
+    notes: [
+      "신혼부부(예비 포함)만 신청할 수 있습니다.",
+      "보증금/월세는 셋 중 하나를 고릅니다.",
+      "보증보험이 보증금 전액을 보장합니다(2028.10.22까지, 갱신 예정). 근저당은 2.51억입니다.",
+    ],
+    plans: [
+      { type: "62", file: "seizium-62.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6956&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=b195f7d184534db392e5f6a288a6d268&fileSn=1",
+    homepage: "https://seizium-sb.com",
+  },
+  {
+    complex: "20000412", // 포르투나블루
+    noticeDate: "2026-12-31",
+    supply: "4세대 (청년) · 특별공급 1세대 별도",
+    apply: { start: "2027-01-01T00:00", end: "2027-01-04T23:00", text: "1/1~1/4 23시" },
+    result: { at: "2027-01-06T11:00", text: "1/6 11시" },
+    units: [
+      { type: "B 305·507·805호", size: "20.46㎡", rent: ["9,830 / 38.5"] },
+      { type: "B 606호", size: "20.46㎡", rent: ["9,910 / 38.5"] },
+    ],
+    notes: [
+      "보증보험이 보증금 전액을 보장합니다(2028.3.7까지, 갱신 예정). 근저당은 99.6억(전 호실 동일)입니다.",
+      "평면도는 누리집 호수 배치도의 5~8호 라인(20B) 도면입니다. 도면에는 20.03㎡로 적혀 있습니다.",
+    ],
+    plans: [
+      { type: "20B", file: "fortuna-20b.png" },
+    ],
+    notice: "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?optn1=2026-12-31&boardId=6955&menuNo=400008",
+    pdf: "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=33f8a669cdf442cf8d2122ef08e6a71b&fileSn=1",
+    homepage: "https://sejee000.cafe24.com/",
+  },
   {
     complex: "20000364", // 천호한강청년주택
     noticeDate: "2026-12-24",
