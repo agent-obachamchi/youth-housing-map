@@ -124,7 +124,7 @@ function renderDetail(h) {
     <div class="row"><h1>${esc(h.name)}</h1><span class="status ${s.key}">${s.label}</span></div>
     <p class="sub">${esc(h.address)}${h.subway ? `<br>${esc(h.subway)}` : ""}${h.households ? `<br>전체 ${esc(h.households)}세대` : ""}</p>
     ${APPROX[h.source] ? `<p class="sub">핀은 ${APPROX[h.source]} 수십 m 차이가 날 수 있습니다.</p>` : ""}
-    ${n ? `<dl><dt>공고</dt><dd>${esc(n.noticeDate)}</dd><dt>모집</dt><dd>${esc(n.supply)}</dd><dt>청약</dt><dd>${esc(n.apply.text)}</dd><dt>발표</dt><dd>${esc(n.result.text)}</dd></dl>` : ""}
+    ${n ? `<dl><dt>공고</dt><dd>${esc(n.noticeDate)}</dd><dt>모집</dt><dd>${esc(n.supply)}</dd><dt>청약</dt><dd>${esc(n.apply.text)}</dd><dt>발표</dt><dd>${esc(n.result.text)}</dd>${n.moveIn?.length ? `<dt>입주</dt><dd>${n.moveIn.map(esc).join("<br>")}</dd>` : ""}</dl>` : ""}
     <div class="links">${n ? link(n.notice, "공고 보기") + link(n.pdf, "공고문 PDF") : ""}${link(homepage, h.elyes ? "엘리스 홈페이지" : "홈페이지")}${h.soco ? link(info, "단지 정보") : ""}</div>
     ${h.elyes ? '<p class="empty">롯데건설 엘리스 운영 단지입니다. 공실·추가모집 공고는 엘리스 홈페이지에만 올라올 수 있으니 거기서 확인하세요.</p>' : ""}
     ${n ? `<h2>금액 (만원)</h2>
