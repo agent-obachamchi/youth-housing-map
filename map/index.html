@@ -68,7 +68,7 @@ dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
 <body>
 <header>
   <div><h1>보라매~이수 전세 지도</h1>
-  <p>핀 색과 숫자는 전용 59㎡ 이하 최근 신규 전세가(억)</p></div>
+  <p>핀 색과 숫자는 전용 59㎡ 이하 최근 신규 전세가(억)<span id="asof"></span></p></div>
   <div id="bands" role="group" aria-label="가격대 골라 보기"></div>
 </header>
 <main>
@@ -88,6 +88,17 @@ const BANDS=[
   {label:'7억대',min:7,max:8,c:'#d9500b',t:'#fff'},
   {label:'8억 이상',min:8,max:99,c:'#9c1458',t:'#fff'},
   {label:'신규 없음',c:'#737b84',t:'#fff'}];
+// 국토부 실거래(data/deals.json)를 시트 값 위에 덮는다. 더 최근 거래만 쓰고, 없으면 시트 값을 그대로 둔다
+const won=d=>{const t=(d.deposit/1e4).toFixed(2);return Math.round(+t*1e4)===d.deposit?t:String(d.deposit/1e4);};
+const info=d=>[d.area+'㎡',d.floor&&d.floor+'층'].filter(Boolean).join(' · ');
+function merge(p,d){
+  const mixed=p.basis.includes('구분 없음');p.mixed=mixed;
+  if(!d)return;p.live=d;
+  const newer=(x,date)=>x&&x.date>=(date||'');
+  if(d.new&&(mixed||newer(d.new,p.newDate))){p.new=won(d.new);p.newDate=d.new.date;p.newInfo=info(d.new);p.mixed=false;}
+  else if(d.unknown&&!d.new&&(mixed||!p.new)&&newer(d.unknown,p.newDate)){p.new=won(d.unknown);p.newDate=d.unknown.date;p.newInfo=info(d.unknown);p.mixed=true;}
+  if(newer(d.renew,p.renDate)){p.ren=won(d.renew);p.renDate=d.renew.date;p.renInfo=info(d.renew);if(p.mixed)p.mixed=!d.new&&!!p.new;}
+}
 const bandOf=p=>p.new?BANDS.findIndex(b=>+p.new>=b.min&&+p.new<b.max):5;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -210,19 +221,19 @@ $('bands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(open&&!map.hasLayer(open.marker))shut();
   else if(open)open.marker.getElement().classList.add('on');
 });
-const deal=(title,v,date,none)=>`<div><h3>${title}</h3>${v?`<strong>${esc(v)}억</strong><span>${esc(date)} 계약</span>`:`<strong class="none">${esc(none)}</strong>`}</div>`;
+const deal=(title,v,date,none,more)=>`<div><h3>${title}</h3>${v?`<strong>${esc(v)}억</strong><span>${esc(date)} 계약${more?`<br>${esc(more)}`:''}</span>`:`<strong class="none">${esc(none)}</strong>`}</div>`;
 // 매물 사이트에서 쓰는 이름이 시트와 다른 단지
 const ALIAS={'경남아너스빌2차':'대아2차','경남아너스빌1차':'경남아너스빌','경남아너스빌대아3차':'대아3차','진흥아리엘':'진흥'};
 const find=p=>p.dong+' '+(ALIAS[p.name]||p.name.replace(/\(.*\)/,''));
 function show(p){
   shut(false);open=p;p.marker.setZIndexOffset(2000);p.marker.getElement()?.classList.add('on');
-  const mixed=p.basis.includes('구분 없음'),none=p.basis.startsWith('실거래')&&p.basis!=='실거래 못 찾음'?'찾은 거래 없음':p.basis;
+  const mixed=p.mixed&&!p.ren,live=p.live,none=live?'최근 1년 신고 없음':p.basis.startsWith('실거래')&&p.basis!=='실거래 못 찾음'?'찾은 거래 없음':p.basis;
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
   $('card').innerHTML=`<button type="button" id="close" aria-label="닫기">×</button>
   <h2>${esc(p.name)}</h2><p class="lead">${esc(p.dong)} · ${esc(p.units)}세대 · ${esc(p.year)}년 준공</p>
-  <div class="deals${mixed?' one':''}">${mixed?deal('최근 전세 (신규·갱신 구분 없음)',p.new,p.newDate,none):deal('최근 신규 전세',p.new,p.newDate,none)+deal('최근 갱신 전세',p.ren,p.renDate,none)}</div>
+  <div class="deals${mixed?' one':''}">${mixed?deal('최근 전세 (신규·갱신 구분 없음)',p.new,p.newDate,none,p.newInfo):deal(p.mixed?'최근 전세 (구분 없음)':'최근 신규 전세',p.new,p.newDate,none,p.newInfo)+deal('최근 갱신 전세',p.ren,p.renDate,none,p.renInfo)}</div>
   <a class="go" href="https://m.land.naver.com/search/result/${encodeURIComponent(find(p))}" target="_blank" rel="noopener">네이버부동산에서 매물 보기</a>
-  <dl>${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row('메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
+  <dl>${live?row('최근 30일 계약',`전세 ${+live.jeonse30}건 · 월세 ${+live.wolse30}건`)+row('최근 월세',live.wolse&&`보증금 ${esc(won(live.wolse))}억 / 월 ${+live.wolse.rent}만원<br>${esc(live.wolse.date)} 계약 · ${esc(info(live.wolse))}`):''}${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row(live?'조사 메모':'메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
   <a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(find(p)+' 아파트 전세 매물')}" target="_blank" rel="noopener" style="margin-right:20px">네이버 검색</a>${/^https:\/\//.test(p.src)?`<a href="${esc(p.src)}" target="_blank" rel="noopener">출처 보기</a>`:''}`;
   $('card').hidden=false;$('card').scrollTop=0;$('card').focus({preventScroll:true});
   // 핀이 상세 카드나 확대 버튼에 가리지 않게 옮긴다
@@ -240,11 +251,13 @@ map.on('click',()=>shut());
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json();};
 (async()=>{
   const d=await get('data/places.json');
-  places=d.places;
+  const live=await get('data/deals.json').catch(()=>null);
+  places=d.places;for(const p of places)merge(p,live?.places?.[p.name]);
+  if(live?.updated)$('asof').textContent=` · ${+live.updated.slice(5,7)}/${+live.updated.slice(8,10)} 갱신`;
   for(const p of places){
     p.band=bandOf(p);const b=BANDS[p.band];
     p.marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,riseOnHover:true,
-      icon:L.divIcon({className:'pin',iconSize:[34,42],iconAnchor:[17,42],html:`<b style="--c:${b.c};--t:${b.t}"><span>${p.new?esc(p.new.replace(/0$/,'')):'–'}</span></b><em>${esc(p.name)}</em>`})})
+      icon:L.divIcon({className:'pin',iconSize:[34,42],iconAnchor:[17,42],html:`<b style="--c:${b.c};--t:${b.t}"><span>${p.new?esc(p.new.replace(/(\.\d\d)\d+$/,'$1').replace(/0$/,'')):'–'}</span></b><em>${esc(p.name)}</em>`})})
       .on('click',()=>show(p)).addTo(map);
   }
   for(const s of d.stations)L.marker([s.lat,s.lng],{interactive:false,keyboard:false,zIndexOffset:900,
