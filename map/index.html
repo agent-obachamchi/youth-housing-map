@@ -233,7 +233,7 @@ function show(p){
   <h2>${esc(p.name)}</h2><p class="lead">${esc(p.dong)} · ${esc(p.units)}세대 · ${esc(p.year)}년 준공</p>
   <div class="deals${mixed?' one':''}">${mixed?deal('최근 전세 (신규·갱신 구분 없음)',p.new,p.newDate,none,p.newInfo):deal(p.mixed?'최근 전세 (구분 없음)':'최근 신규 전세',p.new,p.newDate,none,p.newInfo)+deal('최근 갱신 전세',p.ren,p.renDate,none,p.renInfo)}</div>
   <a class="go" href="https://m.land.naver.com/search/result/${encodeURIComponent(find(p))}" target="_blank" rel="noopener">네이버부동산에서 매물 보기</a>
-  <dl>${live?row('최근 30일 계약',`전세 ${+live.jeonse30}건 · 월세 ${+live.wolse30}건`)+row('최근 월세',live.wolse&&`보증금 ${esc(won(live.wolse))}억 / 월 ${+live.wolse.rent}만원<br>${esc(live.wolse.date)} 계약 · ${esc(info(live.wolse))}`):''}${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row(live?'조사 메모':'메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
+  <dl>${live?row('더 작은 타입',live.small&&`신규 전세 ${esc(won(live.small))}억<br>${esc(live.small.date)} 계약 · ${esc(info(live.small))}`)+row('최근 30일 계약',`전세 ${+live.jeonse30}건 · 월세 ${+live.wolse30}건 (신고분)`)+row('최근 월세',live.wolse&&`보증금 ${esc(won(live.wolse))}억 / 월 ${+live.wolse.rent}만원<br>${esc(live.wolse.date)} 계약 · ${esc(info(live.wolse))}`):''}${row('전용(㎡)',esc(p.area))}${row(esc(p.st)+'역',esc(p.dist))}${row(live?'조사 메모<br>(2026.12)':'메모',esc(p.memo))}${row('위치',esc(p.locNote))}</dl>
   <a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(find(p)+' 아파트 전세 매물')}" target="_blank" rel="noopener" style="margin-right:20px">네이버 검색</a>${/^https:\/\//.test(p.src)?`<a href="${esc(p.src)}" target="_blank" rel="noopener">출처 보기</a>`:''}`;
   $('card').hidden=false;$('card').scrollTop=0;$('card').focus({preventScroll:true});
   // 핀이 상세 카드나 확대 버튼에 가리지 않게 옮긴다

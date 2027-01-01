@@ -18,6 +18,7 @@ DATA = Path(__file__).parent / "data"
 SIGUNGU = "11590"   # 동작구
 MONTHS = 13
 MAX_AREA = 60.05    # 시트가 60.00, 60.03㎡ 타입도 포함하므로 같은 기준
+MAIN_AREA = 55      # 대표 가격은 55㎡ 이상 거래를 먼저 쓰고, 없을 때만 더 작은 타입을 쓴다
 ROWS = 1000
 
 
@@ -95,11 +96,13 @@ def summarize(rows, match, today):
     for name, m in match.items():
         ds = [deal(r) for r in rows if r["umdNm"] == m["dong"] and r["aptNm"] in m["names"]
               and (not m.get("jibun") or r.get("jibun") == m["jibun"])]
-        ds = sorted((d for d in ds if d["area"] <= MAX_AREA), key=lambda d: d["date"], reverse=True)
+        ds = sorted((d for d in ds if d["area"] <= MAX_AREA), key=lambda d: (d["date"], d["area"], d["deposit"]), reverse=True)
         jeonse = [d for d in ds if d["rent"] == 0]
-        last = lambda t: next((d for d in jeonse if d["type"] == t), None)
+        big = [d for d in jeonse if d["area"] >= MAIN_AREA]
+        last = lambda t: next((d for d in big or jeonse if d["type"] == t), None)
         cut = (today - timedelta(days=30)).isoformat()
         out[name] = {"new": last("신규"), "renew": last("갱신"), "unknown": last(""),
+                     "small": next((d for d in jeonse if d["area"] < MAIN_AREA and d["type"] == "신규"), None) if big else None,
                      "wolse": next((d for d in ds if d["rent"] > 0), None),
                      "jeonse30": sum(d["date"] >= cut for d in jeonse),
                      "wolse30": sum(d["date"] >= cut and d["rent"] > 0 for d in ds)}

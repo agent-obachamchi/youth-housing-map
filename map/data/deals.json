@@ -1,0 +1,1667 @@
+{
+ "updated": "2027-01-01T11:50+09:00",
+ "places": {
+  "동작보라매역프리센트": {
+   "new": {
+    "date": "2026-12-08",
+    "deposit": 36426,
+    "rent": 0,
+    "area": 43.211,
+    "floor": "19",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-10-12",
+    "deposit": 30000,
+    "rent": 150,
+    "area": 42.76,
+    "floor": "20",
+    "type": "신규"
+   },
+   "jeonse30": 8,
+   "wolse30": 0
+  },
+  "신동아": {
+   "new": {
+    "date": "2026-10-03",
+    "deposit": 31500,
+    "rent": 0,
+    "area": 48.18,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-17",
+    "deposit": 36000,
+    "rent": 0,
+    "area": 48.18,
+    "floor": "14",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-07",
+    "deposit": 15000,
+    "rent": 90,
+    "area": 48.18,
+    "floor": "3",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "벽산": {
+   "new": {
+    "date": "2026-09-10",
+    "deposit": 65000,
+    "rent": 0,
+    "area": 59.76,
+    "floor": "3",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-05-01",
+    "deposit": 43000,
+    "rent": 0,
+    "area": 59.76,
+    "floor": "11",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "대방펭귄": {
+   "new": {
+    "date": "2026-12-04",
+    "deposit": 28000,
+    "rent": 0,
+    "area": 57.69,
+    "floor": "3",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-01-17",
+    "deposit": 25000,
+    "rent": 0,
+    "area": 57.69,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-11-14",
+    "deposit": 3000,
+    "rent": 84,
+    "area": 57.69,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "jeonse30": 2,
+   "wolse30": 0
+  },
+  "한성": {
+   "new": {
+    "date": "2026-09-29",
+    "deposit": 60000,
+    "rent": 0,
+    "area": 59.87,
+    "floor": "18",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-01",
+    "deposit": 47200,
+    "rent": 0,
+    "area": 59.87,
+    "floor": "15",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-10-01",
+    "deposit": 47200,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "15",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-09-07",
+    "deposit": 30000,
+    "rent": 90,
+    "area": 59.87,
+    "floor": "18",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "보라매자이더포레스트": {
+   "new": {
+    "date": "2026-12-28",
+    "deposit": 75000,
+    "rent": 0,
+    "area": 59.3399,
+    "floor": "37",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-12",
+    "deposit": 71300,
+    "rent": 0,
+    "area": 59.9365,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-04-11",
+    "deposit": 76000,
+    "rent": 0,
+    "area": 59.8807,
+    "floor": "30",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-28",
+    "deposit": 13360,
+    "rent": 50,
+    "area": 44.3845,
+    "floor": "3",
+    "type": "신규"
+   },
+   "jeonse30": 3,
+   "wolse30": 4
+  },
+  "보라매e편한세상": {
+   "new": {
+    "date": "2026-10-16",
+    "deposit": 70000,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "7",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-01-07",
+    "deposit": 63000,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-05-16",
+    "deposit": 5000,
+    "rent": 240,
+    "area": 59.98,
+    "floor": "12",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "신대방": {
+   "new": {
+    "date": "2026-04-03",
+    "deposit": 39000,
+    "rent": 0,
+    "area": 58.96,
+    "floor": "9",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-08",
+    "deposit": 1844,
+    "rent": 7,
+    "area": 33.06,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "보라매우성": {
+   "new": {
+    "date": "2026-08-01",
+    "deposit": 47000,
+    "rent": 0,
+    "area": 59.16,
+    "floor": "19",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-11-06",
+    "deposit": 15000,
+    "rent": 150,
+    "area": 58.86,
+    "floor": "12",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "쌍용스윗닷홈": {
+   "new": {
+    "date": "2026-10-10",
+    "deposit": 53000,
+    "rent": 0,
+    "area": 59.578,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-07-31",
+    "deposit": 57500,
+    "rent": 0,
+    "area": 59.578,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-25",
+    "deposit": 30000,
+    "rent": 95,
+    "area": 59.578,
+    "floor": "2",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "대방대림": {
+   "new": {
+    "date": "2026-12-30",
+    "deposit": 60000,
+    "rent": 0,
+    "area": 59.84,
+    "floor": "7",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-19",
+    "deposit": 42460,
+    "rent": 0,
+    "area": 59.84,
+    "floor": "13",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-06-06",
+    "deposit": 65000,
+    "rent": 0,
+    "area": 59.84,
+    "floor": "3",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-11-28",
+    "deposit": 48000,
+    "rent": 55,
+    "area": 59.84,
+    "floor": "10",
+    "type": "갱신"
+   },
+   "jeonse30": 3,
+   "wolse30": 0
+  },
+  "상도효성해링턴플레이스": {
+   "new": {
+    "date": "2026-10-19",
+    "deposit": 50076,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "2",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-08-20",
+    "deposit": 36484,
+    "rent": 0,
+    "area": 59.9769,
+    "floor": "6",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-05-08",
+    "deposit": 10000,
+    "rent": 230,
+    "area": 59.9769,
+    "floor": "9",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "두산위브트레지움2차": {
+   "new": {
+    "date": "2026-12-08",
+    "deposit": 51948,
+    "rent": 0,
+    "area": 59.79,
+    "floor": "11",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-08",
+    "deposit": 38885,
+    "rent": 0,
+    "area": 59.79,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-11-24",
+    "deposit": 70000,
+    "rent": 20,
+    "area": 59.7852,
+    "floor": "3",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 0
+  },
+  "상도파크자이": {
+   "new": {
+    "date": "2026-12-19",
+    "deposit": 82000,
+    "rent": 0,
+    "area": 59.978,
+    "floor": "19",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-09-05",
+    "deposit": 72000,
+    "rent": 0,
+    "area": 59.978,
+    "floor": "6",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-01-23",
+    "deposit": 10000,
+    "rent": 260,
+    "area": 59.978,
+    "floor": "11",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 0
+  },
+  "상도브라운스톤": {
+   "new": {
+    "date": "2026-12-01",
+    "deposit": 75000,
+    "rent": 0,
+    "area": 59.91,
+    "floor": "12",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-17",
+    "deposit": 63000,
+    "rent": 0,
+    "area": 59.94,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-07-21",
+    "deposit": 15000,
+    "rent": 155,
+    "area": 59.91,
+    "floor": "7",
+    "type": ""
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "상도래미안1차": {
+   "new": {
+    "date": "2026-10-06",
+    "deposit": 70000,
+    "rent": 0,
+    "area": 59.828,
+    "floor": "9",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-02",
+    "deposit": 55650,
+    "rent": 0,
+    "area": 59.828,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-02-14",
+    "deposit": 63000,
+    "rent": 0,
+    "area": 59.828,
+    "floor": "18",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-11-13",
+    "deposit": 30000,
+    "rent": 120,
+    "area": 59.828,
+    "floor": "10",
+    "type": "신규"
+   },
+   "jeonse30": 1,
+   "wolse30": 0
+  },
+  "상도푸르지오클라베뉴": {
+   "new": {
+    "date": "2026-12-21",
+    "deposit": 66000,
+    "rent": 0,
+    "area": 59.8166,
+    "floor": "2",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-24",
+    "deposit": 66000,
+    "rent": 0,
+    "area": 59.8166,
+    "floor": "17",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-10-24",
+    "deposit": 66000,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "17",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-07-04",
+    "deposit": 10000,
+    "rent": 240,
+    "area": 59.8166,
+    "floor": "9",
+    "type": "신규"
+   },
+   "jeonse30": 1,
+   "wolse30": 0
+  },
+  "힐스테이트장승배기역": {
+   "new": {
+    "date": "2026-11-10",
+    "deposit": 83000,
+    "rent": 0,
+    "area": 59.8057,
+    "floor": "21",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": {
+    "date": "2026-08-01",
+    "deposit": 70000,
+    "rent": 0,
+    "area": 44.9208,
+    "floor": "12",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-02-28",
+    "deposit": 40000,
+    "rent": 130,
+    "area": 44.9208,
+    "floor": "22",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "쌍용예가": {
+   "new": {
+    "date": "2026-05-24",
+    "deposit": 64500,
+    "rent": 0,
+    "area": 59.957,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-25",
+    "deposit": 58200,
+    "rent": 0,
+    "area": 59.957,
+    "floor": "7",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-12",
+    "deposit": 30000,
+    "rent": 100,
+    "area": 59.804,
+    "floor": "12",
+    "type": "갱신"
+   },
+   "jeonse30": 1,
+   "wolse30": 2
+  },
+  "상도더샵1차": {
+   "new": {
+    "date": "2026-12-17",
+    "deposit": 68000,
+    "rent": 0,
+    "area": 59.99,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-27",
+    "deposit": 66000,
+    "rent": 0,
+    "area": 59.99,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-11-13",
+    "deposit": 58690,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "8",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-19",
+    "deposit": 30000,
+    "rent": 160,
+    "area": 59.99,
+    "floor": "8",
+    "type": "신규"
+   },
+   "jeonse30": 3,
+   "wolse30": 3
+  },
+  "상도역롯데캐슬파크엘": {
+   "new": {
+    "date": "2026-12-07",
+    "deposit": 81000,
+    "rent": 0,
+    "area": 59.9818,
+    "floor": "8",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-26",
+    "deposit": 76600,
+    "rent": 0,
+    "area": 59.9818,
+    "floor": "4",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-02-28",
+    "deposit": 71400,
+    "rent": 0,
+    "area": 59.9818,
+    "floor": "16",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-11-06",
+    "deposit": 75000,
+    "rent": 20,
+    "area": 59.9818,
+    "floor": "13",
+    "type": "신규"
+   },
+   "jeonse30": 3,
+   "wolse30": 0
+  },
+  "e편한세상상도노빌리티": {
+   "new": {
+    "date": "2026-12-10",
+    "deposit": 83000,
+    "rent": 0,
+    "area": 59.5905,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-01",
+    "deposit": 79800,
+    "rent": 0,
+    "area": 59.7827,
+    "floor": "18",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-10-24",
+    "deposit": 78500,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "11",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-29",
+    "deposit": 30000,
+    "rent": 150,
+    "area": 59.7827,
+    "floor": "12",
+    "type": "신규"
+   },
+   "jeonse30": 3,
+   "wolse30": 6
+  },
+  "상도중앙하이츠빌": {
+   "new": null,
+   "renew": {
+    "date": "2026-09-03",
+    "deposit": 63000,
+    "rent": 0,
+    "area": 59.9388,
+    "floor": "9",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "힐스테이트동작시그니처": {
+   "new": {
+    "date": "2026-12-31",
+    "deposit": 66000,
+    "rent": 0,
+    "area": 59.985,
+    "floor": "9",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": {
+    "date": "2026-12-15",
+    "deposit": 62000,
+    "rent": 0,
+    "area": 45.8822,
+    "floor": "22",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-18",
+    "deposit": 50000,
+    "rent": 100,
+    "area": 59.9369,
+    "floor": "13",
+    "type": "신규"
+   },
+   "jeonse30": 40,
+   "wolse30": 3
+  },
+  "힐스테이트상도센트럴파크": {
+   "new": {
+    "date": "2026-12-21",
+    "deposit": 81000,
+    "rent": 0,
+    "area": 59.7754,
+    "floor": "7",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-20",
+    "deposit": 62000,
+    "rent": 0,
+    "area": 59.8758,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-15",
+    "deposit": 50000,
+    "rent": 130,
+    "area": 59.8758,
+    "floor": "13",
+    "type": "갱신"
+   },
+   "jeonse30": 2,
+   "wolse30": 2
+  },
+  "래미안상도3차": {
+   "new": {
+    "date": "2026-09-09",
+    "deposit": 70000,
+    "rent": 0,
+    "area": 59.97,
+    "floor": "4",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-24",
+    "deposit": 68250,
+    "rent": 0,
+    "area": 59.97,
+    "floor": "12",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-06-25",
+    "deposit": 67000,
+    "rent": 0,
+    "area": 59.97,
+    "floor": "3",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-14",
+    "deposit": 5000,
+    "rent": 190,
+    "area": 59.97,
+    "floor": "13",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 3
+  },
+  "힐스테이트상도프레스티지": {
+   "new": {
+    "date": "2026-11-21",
+    "deposit": 75000,
+    "rent": 0,
+    "area": 59.928,
+    "floor": "12",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-05-05",
+    "deposit": 40000,
+    "rent": 81,
+    "area": 59.928,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "래미안상도2차": {
+   "new": {
+    "date": "2026-12-29",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 59.886,
+    "floor": "11",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-06-21",
+    "deposit": 56700,
+    "rent": 0,
+    "area": 59.886,
+    "floor": "7",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-19",
+    "deposit": 45000,
+    "rent": 60,
+    "area": 59.886,
+    "floor": "13",
+    "type": "신규"
+   },
+   "jeonse30": 1,
+   "wolse30": 2
+  },
+  "상도현대": {
+   "new": {
+    "date": "2026-09-19",
+    "deposit": 46000,
+    "rent": 0,
+    "area": 59.72,
+    "floor": "11",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-10",
+    "deposit": 45150,
+    "rent": 0,
+    "area": 59.72,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-07-01",
+    "deposit": 3000,
+    "rent": 160,
+    "area": 59.72,
+    "floor": "5",
+    "type": "신규"
+   },
+   "jeonse30": 1,
+   "wolse30": 0
+  },
+  "삼익": {
+   "new": {
+    "date": "2026-02-24",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.93,
+    "floor": "5",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-11",
+    "deposit": 39500,
+    "rent": 0,
+    "area": 59.93,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "사당롯데캐슬골든포레": {
+   "new": {
+    "date": "2026-11-30",
+    "deposit": 75000,
+    "rent": 0,
+    "area": 59.9908,
+    "floor": "11",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-28",
+    "deposit": 66100,
+    "rent": 0,
+    "area": 59.9908,
+    "floor": "10",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-10-19",
+    "deposit": 74000,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "18",
+    "type": ""
+   },
+   "small": {
+    "date": "2026-06-07",
+    "deposit": 75000,
+    "rent": 0,
+    "area": 49.4797,
+    "floor": "9",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-28",
+    "deposit": 10000,
+    "rent": 250,
+    "area": 59.9908,
+    "floor": "10",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "두산위브트레지움(사당)": {
+   "new": {
+    "date": "2026-09-17",
+    "deposit": 44835,
+    "rent": 0,
+    "area": 59.9893,
+    "floor": "4",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-02",
+    "deposit": 44835,
+    "rent": 0,
+    "area": 59.9893,
+    "floor": "14",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-08-11",
+    "deposit": 20000,
+    "rent": 168,
+    "area": 59.773,
+    "floor": "24",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "대림(사당)": {
+   "new": {
+    "date": "2026-12-23",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 59.67,
+    "floor": "5",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-29",
+    "deposit": 48300,
+    "rent": 0,
+    "area": 59.67,
+    "floor": "14",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-19",
+    "deposit": 20000,
+    "rent": 110,
+    "area": 59.67,
+    "floor": "2",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 1
+  },
+  "제일": {
+   "new": {
+    "date": "2026-11-13",
+    "deposit": 48000,
+    "rent": 0,
+    "area": 60.03,
+    "floor": "6",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-27",
+    "deposit": 38800,
+    "rent": 0,
+    "area": 60.03,
+    "floor": "9",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-09-28",
+    "deposit": 54000,
+    "rent": 0,
+    "area": 60.03,
+    "floor": "10",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-11-20",
+    "deposit": 31000,
+    "rent": 50,
+    "area": 60.03,
+    "floor": "5",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "대창센시티": {
+   "new": null,
+   "renew": {
+    "date": "2026-02-06",
+    "deposit": 42000,
+    "rent": 0,
+    "area": 59.3925,
+    "floor": "4",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "래미안이수역로이파크": {
+   "new": {
+    "date": "2026-08-24",
+    "deposit": 90000,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "4",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-27",
+    "deposit": 80000,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "20",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-04-21",
+    "deposit": 74000,
+    "rent": 0,
+    "area": 59.98,
+    "floor": "3",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-29",
+    "deposit": 18240,
+    "rent": 69,
+    "area": 59.98,
+    "floor": "5",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 5
+  },
+  "경남아너스빌2차": {
+   "new": {
+    "date": "2026-07-04",
+    "deposit": 53000,
+    "rent": 0,
+    "area": 59.9,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-06-27",
+    "deposit": 47000,
+    "rent": 0,
+    "area": 59.9,
+    "floor": "13",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-10-23",
+    "deposit": 43000,
+    "rent": 9,
+    "area": 59.9,
+    "floor": "6",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "경남아너스빌1차": {
+   "new": {
+    "date": "2026-08-22",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 59.9,
+    "floor": "17",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-10-15",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.9,
+    "floor": "1",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-07-16",
+    "deposit": 40000,
+    "rent": 0,
+    "area": 59.9,
+    "floor": "2",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-24",
+    "deposit": 26100,
+    "rent": 100,
+    "area": 59.9,
+    "floor": "15",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "진흥아리엘": {
+   "new": null,
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "삼호그린": {
+   "new": {
+    "date": "2026-10-26",
+    "deposit": 52500,
+    "rent": 0,
+    "area": 59.58,
+    "floor": "9",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-07-15",
+    "deposit": 41000,
+    "rent": 0,
+    "area": 59.96,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-10-05",
+    "deposit": 20000,
+    "rent": 75,
+    "area": 59.58,
+    "floor": "16",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "남해오네뜨": {
+   "new": {
+    "date": "2026-03-21",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 59.958,
+    "floor": "6",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-03-08",
+    "deposit": 50400,
+    "rent": 0,
+    "area": 59.958,
+    "floor": "9",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-12-09",
+    "deposit": 30000,
+    "rent": 65,
+    "area": 59.958,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 1
+  },
+  "현대(사당)": {
+   "new": {
+    "date": "2026-12-03",
+    "deposit": 46000,
+    "rent": 0,
+    "area": 59.96,
+    "floor": "12",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-12",
+    "deposit": 42000,
+    "rent": 0,
+    "area": 59.96,
+    "floor": "5",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": {
+    "date": "2026-12-05",
+    "deposit": 49000,
+    "rent": 0,
+    "area": 51.66,
+    "floor": "7",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-11-28",
+    "deposit": 30000,
+    "rent": 90,
+    "area": 59.96,
+    "floor": "9",
+    "type": "신규"
+   },
+   "jeonse30": 3,
+   "wolse30": 0
+  },
+  "사당휴먼시아": {
+   "new": {
+    "date": "2026-10-04",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.96,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-28",
+    "deposit": 54600,
+    "rent": 0,
+    "area": 59.96,
+    "floor": "1",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": null,
+   "jeonse30": 1,
+   "wolse30": 0
+  },
+  "르메이에르": {
+   "new": {
+    "date": "2026-12-07",
+    "deposit": 56000,
+    "rent": 0,
+    "area": 59.4,
+    "floor": "10",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-11",
+    "deposit": 44100,
+    "rent": 0,
+    "area": 59.4,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-08-27",
+    "deposit": 15000,
+    "rent": 135,
+    "area": 59.4,
+    "floor": "4",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 0
+  },
+  "사당자이": {
+   "new": {
+    "date": "2026-12-12",
+    "deposit": 54000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "15",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-29",
+    "deposit": 48300,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "4",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-08-29",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 60.0,
+    "floor": "23",
+    "type": ""
+   },
+   "small": null,
+   "wolse": {
+    "date": "2026-12-05",
+    "deposit": 15000,
+    "rent": 170,
+    "area": 60.0,
+    "floor": "19",
+    "type": "갱신"
+   },
+   "jeonse30": 2,
+   "wolse30": 1
+  },
+  "사당삼익그린뷰": {
+   "new": null,
+   "renew": {
+    "date": "2026-03-09",
+    "deposit": 36750,
+    "rent": 0,
+    "area": 59.1605,
+    "floor": "9",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-08-17",
+    "deposit": 20000,
+    "rent": 110,
+    "area": 59.1605,
+    "floor": "15",
+    "type": ""
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "신동아4차": {
+   "new": {
+    "date": "2026-12-28",
+    "deposit": 63000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "13",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-12",
+    "deposit": 56700,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "13",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-05-30",
+    "deposit": 55000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "8",
+    "type": ""
+   },
+   "small": {
+    "date": "2026-12-30",
+    "deposit": 45000,
+    "rent": 0,
+    "area": 46.75,
+    "floor": "14",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-31",
+    "deposit": 3000,
+    "rent": 150,
+    "area": 46.75,
+    "floor": "7",
+    "type": "신규"
+   },
+   "jeonse30": 6,
+   "wolse30": 2
+  },
+  "사당우성2단지": {
+   "new": {
+    "date": "2026-09-13",
+    "deposit": 61000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "7",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-12-31",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "1",
+    "type": "갱신"
+   },
+   "unknown": {
+    "date": "2026-11-29",
+    "deposit": 57700,
+    "rent": 0,
+    "area": 59.0,
+    "floor": "6",
+    "type": ""
+   },
+   "small": {
+    "date": "2026-12-19",
+    "deposit": 45000,
+    "rent": 0,
+    "area": 46.75,
+    "floor": "5",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-19",
+    "deposit": 10000,
+    "rent": 140,
+    "area": 46.75,
+    "floor": "15",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 4
+  },
+  "사당우성3단지": {
+   "new": {
+    "date": "2026-12-06",
+    "deposit": 60000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "12",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-08-01",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.89,
+    "floor": "1",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": {
+    "date": "2026-12-19",
+    "deposit": 38000,
+    "rent": 0,
+    "area": 46.75,
+    "floor": "6",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-19",
+    "deposit": 15000,
+    "rent": 150,
+    "area": 59.89,
+    "floor": "5",
+    "type": "신규"
+   },
+   "jeonse30": 2,
+   "wolse30": 1
+  },
+  "극동": {
+   "new": {
+    "date": "2026-12-26",
+    "deposit": 60000,
+    "rent": 0,
+    "area": 59.25,
+    "floor": "8",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-25",
+    "deposit": 54500,
+    "rent": 0,
+    "area": 59.25,
+    "floor": "6",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": {
+    "date": "2026-11-03",
+    "deposit": 53000,
+    "rent": 0,
+    "area": 51.57,
+    "floor": "8",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-12-12",
+    "deposit": 5000,
+    "rent": 160,
+    "area": 46.75,
+    "floor": "6",
+    "type": "신규"
+   },
+   "jeonse30": 5,
+   "wolse30": 1
+  },
+  "신동아5차": {
+   "new": {
+    "date": "2026-09-19",
+    "deposit": 57000,
+    "rent": 0,
+    "area": 59.67,
+    "floor": "9",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-11-21",
+    "deposit": 40400,
+    "rent": 0,
+    "area": 59.67,
+    "floor": "3",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-10-24",
+    "deposit": 40000,
+    "rent": 40,
+    "area": 59.67,
+    "floor": "7",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "사당유니드": {
+   "new": {
+    "date": "2026-02-28",
+    "deposit": 50000,
+    "rent": 0,
+    "area": 59.99,
+    "floor": "5",
+    "type": "신규"
+   },
+   "renew": null,
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-06-25",
+    "deposit": 25000,
+    "rent": 100,
+    "area": 59.99,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "사당삼성": {
+   "new": null,
+   "renew": {
+    "date": "2026-06-17",
+    "deposit": 41500,
+    "rent": 0,
+    "area": 59.91,
+    "floor": "8",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": null,
+   "wolse": {
+    "date": "2026-09-05",
+    "deposit": 10000,
+    "rent": 160,
+    "area": 59.91,
+    "floor": "9",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  },
+  "경남아너스빌대아3차": {
+   "new": {
+    "date": "2026-04-22",
+    "deposit": 34000,
+    "rent": 0,
+    "area": 59.19,
+    "floor": "1",
+    "type": "신규"
+   },
+   "renew": {
+    "date": "2026-02-09",
+    "deposit": 41000,
+    "rent": 0,
+    "area": 59.19,
+    "floor": "10",
+    "type": "갱신"
+   },
+   "unknown": null,
+   "small": {
+    "date": "2026-01-17",
+    "deposit": 40000,
+    "rent": 0,
+    "area": 42.63,
+    "floor": "1",
+    "type": "신규"
+   },
+   "wolse": {
+    "date": "2026-11-09",
+    "deposit": 10000,
+    "rent": 120,
+    "area": 42.63,
+    "floor": "11",
+    "type": "신규"
+   },
+   "jeonse30": 0,
+   "wolse30": 0
+  }
+ }
+}
