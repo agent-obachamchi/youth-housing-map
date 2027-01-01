@@ -1,8 +1,8 @@
 """국토교통부 아파트 전월세 실거래가 API에서 동작구 최근 거래를 받아 data/deals.json 을 만든다.
 
-인증키: 환경변수 DATA_GO_KR_KEY (인코딩·디코딩 키 모두 가능). 화면이나 오류에 키를 출력하지 않는다.
+인증키: 환경변수 DATA_GO_KR_KEY 또는 data_go_kr_key (인코딩·디코딩 키 모두 가능). 화면이나 오류에 키를 출력하지 않는다.
   python3 update_deals.py           deals.json 갱신
-  python3 update_deals.py --names   API의 단지 이름·지번 목록 출력 (data/match.json 작성용)
+  python3 update_deals.py --rows    받은 거래 중 전용 60.05㎡ 이하를 data/rows.json 에 저장 (단지 맞추기용)
 
 data/match.json: {"시트 단지명": {"dong": "상도동", "names": ["API 단지명", ...], "jibun": "번지(선택)"}}
 받기에 실패하면 기존 deals.json 을 그대로 두고 오류로 끝난다.
@@ -107,7 +107,7 @@ def summarize(rows, match, today):
 
 
 def main():
-    key = urllib.parse.unquote(os.environ.get("DATA_GO_KR_KEY", "").strip())
+    key = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or os.environ.get("data_go_kr_key") or "").strip())
     if not key:
         sys.exit("환경변수 DATA_GO_KR_KEY 가 없습니다")
     now = datetime.now(timezone(timedelta(hours=9)))
@@ -121,9 +121,12 @@ def main():
         sys.exit(f"받기 실패, 기존 파일 유지: {e}")
     if not rows:
         sys.exit("받은 거래가 0건이라 기존 파일 유지")
-    if "--names" in sys.argv:
-        for k in sorted({(r["umdNm"], r["aptNm"], r.get("jibun", ""), r.get("buildYear", "")) for r in rows}):
-            print(*k, sep="\t")
+    if "--rows" in sys.argv:
+        keep = ("umdNm", "aptNm", "jibun", "buildYear", "excluUseAr", "dealYear", "dealMonth", "dealDay",
+                "deposit", "monthlyRent", "floor", "contractType")
+        small = [{k: r.get(k, "") for k in keep} for r in rows if float(r["excluUseAr"]) <= MAX_AREA]
+        (DATA / "rows.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in small) + "\n]\n", "utf-8")
+        print(f"전체 {len(rows)}건 중 {len(small)}건 저장")
         return
     match = json.loads((DATA / "match.json").read_text("utf-8"))
     places = summarize(rows, match, now.date())
