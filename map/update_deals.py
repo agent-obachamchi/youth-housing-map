@@ -43,9 +43,9 @@ def parse(xml):
 def call(key, ym, page):
     q = urllib.parse.urlencode({"serviceKey": key, "LAWD_CD": SIGUNGU, "DEAL_YMD": ym,
                                 "pageNo": page, "numOfRows": ROWS})
-    for n in range(6):  # 서버가 연결을 자주 끊어 넉넉히 다시 시도한다
+    for _ in range(15):  # 해외에서는 접속이 절반쯤 끊긴다. 되면 1초 안에 답하므로 짧게 여러 번 시도한다
         try:
-            with urllib.request.urlopen(f"{URL}?{q}", timeout=15) as r:
+            with urllib.request.urlopen(f"{URL}?{q}", timeout=8) as r:
                 return parse(r.read())
         except urllib.error.HTTPError as e:
             try:
@@ -60,7 +60,7 @@ def call(key, ym, page):
             break
         except OSError as e:
             err = type(e).__name__
-        time.sleep(min(8, 1.5 * 2 ** n))
+        time.sleep(0.5)
     raise ApiError(f"{ym}: {err}") from None
 
 
@@ -112,8 +112,11 @@ def main():
         sys.exit("환경변수 DATA_GO_KR_KEY 가 없습니다")
     now = datetime.now(timezone(timedelta(hours=9)))
     try:
-        with ThreadPoolExecutor(3) as ex:
+        ex = ThreadPoolExecutor(3)
+        try:
             rows = [r for part in ex.map(lambda ym: month(key, ym), months(now.date())) for r in part]
+        finally:
+            ex.shutdown(cancel_futures=True)  # 한 달이라도 실패하면 남은 요청은 하지 않는다
     except ApiError as e:
         sys.exit(f"받기 실패, 기존 파일 유지: {e}")
     if not rows:
